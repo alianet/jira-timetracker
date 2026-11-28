@@ -1,6 +1,6 @@
 FROM composer:2 AS composer
 
-FROM php:8.5-fpm-alpine
+FROM php:8.6-fpm-alpine
 
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 
