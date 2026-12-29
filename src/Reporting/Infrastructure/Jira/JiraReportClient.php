@@ -127,6 +127,7 @@ final readonly class JiraReportClient
     private function request(string $path, ?array $body = null, ?string $method = null, ?array $query = null): array
     {
         try {
+            /** @var array<string, mixed> */
             return $this->transport->request($method ?? 'GET', $path, $body, $query);
         } catch (HttpTransportException $exception) {
             if ($exception->reason === 'unsuccessful_response') {

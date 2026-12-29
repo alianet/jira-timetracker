@@ -9,6 +9,7 @@ namespace App\Identity\Infrastructure\Atlassian;
 
 use App\Kernel\Exception\ApplicationRuntimeException as WorkLogRuntimeException;
 use App\Kernel\Exception\RateLimitExceededException;
+use App\Kernel\Support\ApiValue;
 use App\Shared\Infrastructure\Http\HttpTransportException;
 use App\Shared\Infrastructure\Http\JsonHttpTransport;
 use App\Shared\Infrastructure\Jira\JiraErrorResponse;
@@ -25,7 +26,7 @@ final readonly class AtlassianHttpClient implements AtlassianTransport
     public function request(string $method, string $path, ?array $query = null): array
     {
         try {
-            return $this->transport->request($method, $path, null, $query);
+            return ApiValue::object($this->transport->request($method, $path, null, $query));
         } catch (HttpTransportException $exception) {
             if ($exception->reason === 'unsuccessful_response') {
                 if ($exception->status === 429) {

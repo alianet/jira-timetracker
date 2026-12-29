@@ -9,6 +9,7 @@ namespace App\Kernel\Config;
 
 use App\Kernel\Exception\ApplicationConfigException;
 use Symfony\Component\Dotenv\Dotenv;
+use Throwable;
 
 use function Safe\file_get_contents;
 
@@ -28,8 +29,9 @@ final readonly class Config
         }
 
         try {
+            /** @var array<string, string> $values */
             $values = new Dotenv()->parse($contents, $envPath . '[.local]');
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             throw ApplicationConfigException::invalid($envPath, $exception);
         }
 
@@ -77,7 +79,7 @@ final readonly class Config
     {
         try {
             return file_get_contents($path);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             throw ApplicationConfigException::unreadable($path, $exception);
         }
     }

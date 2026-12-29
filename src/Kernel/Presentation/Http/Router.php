@@ -41,6 +41,7 @@ final readonly class Router
         }
         unset($matched['_route'], $matched['_route_index']);
 
+        /** @var array<string, mixed> $matched */
         return [$this->routes[$index], $matched];
     }
 }

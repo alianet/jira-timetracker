@@ -45,7 +45,12 @@ final readonly class FrontController
         ]);
 
         try {
-            $response = $this->dispatcher->dispatch($method, $path, $_GET, $_POST);
+            $response = $this->dispatcher->dispatch(
+                $method,
+                $path,
+                array_filter($_GET, 'is_string', ARRAY_FILTER_USE_KEY),
+                array_filter($_POST, 'is_string', ARRAY_FILTER_USE_KEY),
+            );
             http_response_code($response->status);
             foreach ($response->headers as $name => $value) {
                 header($name . ': ' . $value);

@@ -103,7 +103,8 @@ final readonly class LocaleResolver
             return null;
         }
 
-        foreach (preg_split('/\s*,\s*/', $header) ?: [] as $item) {
+        foreach (preg_split('/\s*,\s*/', $header) as $item) {
+            /** @var string $item */
             if ($item === '') {
                 continue;
             }
