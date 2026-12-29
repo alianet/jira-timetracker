@@ -19,7 +19,7 @@
         "symfony/http-client": "^8.1",
         "thecodingmachine/safe": "^3.4",
         "symfony/routing": "^8.1",
-        "alianet/holiday": "^0.12.0",
+        "alianet/holiday": "^0.13.0",
         "symfony/dotenv": "^8.1",
         "symfony/config": "^8.1",
         "symfony/translation": "^8.1",
